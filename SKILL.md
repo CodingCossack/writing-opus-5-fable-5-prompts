@@ -1,9 +1,9 @@
 ---
-name: writing-opus-5-fable-5-prompts
-description: Use when writing, rewriting, reviewing, shortening, or handing off prompts, system prompts, agent briefs, skills, CLAUDE.md files, or task specifications targeting Opus 5 or Fable 5 — including when a prompt was tuned for an older model, has grown repetitive or over-scaffolded, or is unclear about scope, autonomy, evidence, output length, or stopping.
+name: writing-claude-5-prompts
+description: Use when writing, rewriting, reviewing, shortening, or handing off prompts, system prompts, agent briefs, skills, CLAUDE.md files, or task specifications targeting Opus 5 or Fable 5 — including when a prompt was tuned for an older model, has grown repetitive or over-scaffolded, or is unclear about scope, autonomy, evidence, output length, or stopping. Not for prompts whose primary result is a visual artefact; writing-claude-design-prompts owns those.
 ---
 
-# Writing Opus 5 / Fable 5 Prompts
+# Writing Claude 5 Prompts
 
 ## Principle
 
@@ -18,6 +18,8 @@ The failure mode with this generation is not vagueness. It is accumulated scaffo
 ### 1. Fix the target
 
 Establish which model, which surface (API, Claude Code, skill, project file), and whether the prompt takes actions or only advises. If the target model isn't stated, ask — the two models pull in opposite directions on verbosity, verification and effort.
+
+If the prompt's primary result is a visual artefact — a design, frontend, redesign, prototype, design system or image-to-code implementation — hand composition to `writing-claude-design-prompts`. That skill writes a creative commission rather than the goal contract in step 3, and its framing supersedes this one. Steps 2, 4 and 5 here still apply: the deletion pass, the model levers and the effort knob are model-level and hold whatever the prompt is for.
 
 If the prompt touches offensive security or life sciences and the target is Fable 5, flag it in your response and recommend routing that work to Opus instead. Those domains hit Fable's safety classifiers and return `stop_reason: "refusal"` — even for benign work — and no prompt wording avoids that; the fix is configured fallback (to Opus 4.8), which is a harness change, not yours to write into the prompt.
 

@@ -19,7 +19,7 @@ for path in "${required[@]}"; do
   [[ -f "$path" ]] || { printf 'missing required file: %s\n' "$path" >&2; exit 1; }
 done
 
-[[ "$(sed -n '2p' SKILL.md)" == 'name: writing-opus-5-fable-5-prompts' ]] || {
+[[ "$(sed -n '2p' SKILL.md)" == 'name: writing-claude-5-prompts' ]] || {
   printf 'invalid or unexpected skill name\n' >&2
   exit 1
 }
