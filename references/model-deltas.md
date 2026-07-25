@@ -8,6 +8,7 @@ Behaviour-to-lever map. Add an instruction only where the behaviour is actually 
 - Opus 5
 - Fable 5
 - Choosing between them
+- Effort and parameters
 - Harness changes that aren't prompt changes
 
 ## Shared ground
@@ -49,13 +50,27 @@ Fable 5 rewards a memory system more than any prior model — give it a director
 
 It also rewards being pointed at your hardest problem rather than your safest one; testing it only on simple workloads undersells it.
 
-Safety classifiers cover offensive cyber, biology/life sciences, and extraction of summarised thinking. Benign work in those areas can trip them. Configure fallback rather than rewording.
+Safety classifiers cover offensive cyber, biology/life sciences, and extraction of summarised thinking. Benign work in those areas can trip them. Configure fallback to Opus 4.8 rather than rewording.
 
 ## Choosing between them
 
 - Long-horizon autonomous runs, multi-day goal-directed work, first-shot correctness on well-specified hard problems, parallel subagent fleets → Fable 5.
 - Interactive agentic coding, code review at speed, anything touching security or life-sciences topics, cost-sensitive high-volume work → Opus 5.
 - Both handle easy tasks fine; the gap only shows at the top of the difficulty range.
+
+## Effort and parameters
+
+For when the deliverable includes the run configuration — an API request, a pipeline spec, a harness — and not just prompt text. Otherwise effort is a knob the operator turns; surface a recommendation rather than writing it anywhere.
+
+| | Start at | Step up | Step down |
+| --- | --- | --- | --- |
+| Opus 5 | `high` (the API default) | `xhigh` for demanding coding and agentic work; `max` when a task justifies unconstrained spend | `low`/`medium` liberally — the primary cost and latency control, and quality holds well |
+| Fable 5 | `high` (the API default) | `xhigh` for the most capability-sensitive work | `medium`/`low` for routine work — still strong, often above prior models' `xhigh` |
+
+- Don't carry effort settings over from an older model; re-run the sweep. Opus 4.7/4.8's "start at `xhigh` for coding" specifically does **not** apply to Opus 5.
+- At the higher levels, set a large `max_tokens` — 64k is a reasonable start. On Fable 5 it hard-caps thinking plus response text together.
+- Hold effort constant within a conversation that relies on prompt caching; changing it invalidates the cached prefix.
+- On Opus 5, `thinking: {"type": "disabled"}` at `xhigh` or `max` effort returns a 400.
 
 ## Harness changes that aren't prompt changes
 

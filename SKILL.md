@@ -19,7 +19,7 @@ The failure mode with this generation is not vagueness. It is accumulated scaffo
 
 Establish which model, which surface (API, Claude Code, skill, project file), and whether the prompt takes actions or only advises. If the target model isn't stated, ask — the two models pull in opposite directions on verbosity, verification and effort.
 
-Fable 5 only: never route offensive-security or life-sciences work through it. Those hit safety classifiers and return `stop_reason: "refusal"`; configure fallback to Opus rather than prompting around it.
+If the prompt touches offensive security or life sciences and the target is Fable 5, flag it in your response and recommend routing that work to Opus instead. Those domains hit Fable's safety classifiers and return `stop_reason: "refusal"` — even for benign work — and no prompt wording avoids that; the fix is configured fallback (to Opus 4.8), which is a harness change, not yours to write into the prompt.
 
 ### 2. Delete first
 
@@ -54,25 +54,16 @@ Express judgement calls as decision rules with observable triggers, not adjectiv
 
 ### 4. Counter the known defaults
 
-Each model has a small set of characteristic over-behaviours. Add a short instruction for the ones that actually affect your task; a brief instruction now steers as well as an enumerated list used to.
+Each model over-does a few things by default — Opus 5 around length, narration, scope and delegation; Fable 5 around planning, progress claims, unrequested actions and shorthand summaries. Open `references/model-deltas.md`, and for each behaviour that would cost something on *this* task, add its lever to the prompt — `references/snippets.md` has tested wording to adapt. Add nothing for behaviours the task can't surface; a brief instruction steers as well as an enumerated list used to.
 
-**Opus 5** runs long, narrates readily, writes long files, expands scope, delegates eagerly, and announces its own corrections.
-**Fable 5** takes very long turns, can overplan on ambiguous tasks, occasionally takes unrequested actions, can report progress it hasn't verified, and writes final summaries in working shorthand.
+### 5. Depth problems are knob problems
 
-Read `references/model-deltas.md` for the full behaviour-to-instruction map, and `references/snippets.md` for ready instruction blocks.
+Effort is set in the client or the API request, not in prompt text. From inside a prompt you can do exactly two things with it:
 
-### 5. Set parameters, don't write them as prose
+- **Strip wording that simulates it.** "Think harder", "be thorough", "reason step by step" — already in the deletion table.
+- **Surface the knob instead of padding the prompt.** If reasoning looks shallow, the recommendation to whoever runs the prompt is "raise effort", not more words. The reverse too: if Opus 5's answer is too long, that's a prompt fix (length calibration) — effort controls thinking volume, not visible response length.
 
-Effort is the cost/latency/depth control. Never simulate it with wording.
-
-| | Start at | Step up | Step down |
-| --- | --- | --- | --- |
-| Opus 5 | `xhigh` for coding and agentic; `high` otherwise | `max` when the task justifies unconstrained spend | `low`/`medium` freely — they hold up well on this model |
-| Fable 5 | `high` (the default) | `xhigh` for the most capability-sensitive work | `medium`/`low` for routine work; still strong |
-
-At `xhigh` or `max`, set a large `max_tokens` (64k is a reasonable starting point) — on Fable 5 it caps thinking plus response text together. Hold effort constant within a cached conversation; changing it invalidates the prefix cache.
-
-On Opus 5, effort controls thinking volume, not visible response length. If the answer is too long, that is a prompt fix, not an effort fix.
+Only when the deliverable includes the run configuration itself — an API request, a pipeline spec — do starting values matter; take them from the effort-and-parameters section of `references/model-deltas.md`.
 
 ### 6. Final check
 
@@ -88,7 +79,7 @@ Return the finished prompt only, unless analysis, alternatives or a change log w
 
 ## Related references
 
-- `references/model-deltas.md` — behaviour-to-instruction map for both models
+- `references/model-deltas.md` — behaviour-to-instruction map for both models, plus effort and parameter starting points
 - `references/snippets.md` — reusable instruction blocks, grouped by problem
 - `references/context-engineering.md` — system prompts, CLAUDE.md, skills, tool descriptions
 - `references/discovering-unknowns.md` — for when the requirement isn't clear yet
