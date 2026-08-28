@@ -1,5 +1,14 @@
 # Writing Claude 5 Prompts
 
+> [!IMPORTANT]
+> This skill is retired. [`writing-minimal-prompts`](https://github.com/CodingCossack/writing-minimal-prompts) replaces it with one model-independent, explicit-only prompt-writing skill. This repository remains public for existing links and installation history.
+
+Install the replacement:
+
+```sh
+npx skills add CodingCossack/writing-minimal-prompts -g -y
+```
+
 [![Validate](https://github.com/CodingCossack/writing-claude-5-prompts/actions/workflows/validate.yml/badge.svg)](https://github.com/CodingCossack/writing-claude-5-prompts/actions/workflows/validate.yml)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-compatible-111827)](https://agentskills.io/)
 [![MIT License](https://img.shields.io/badge/license-MIT-2563eb)](LICENSE)
